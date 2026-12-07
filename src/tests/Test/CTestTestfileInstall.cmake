@@ -30,7 +30,6 @@ test_1
 test_2
 test_3
 test_4
-test_6
 tutorial_1
 tutorial_2
 tutorial_3
@@ -46,7 +45,6 @@ test_2
 test_3
 test_4
 test_5
-test_6
 tutorial_1
 tutorial_2
 tutorial_3
@@ -57,8 +55,18 @@ test_2d_1d_mesh
 )
 ENDIF (WIN32)
 
+SET(HOMARD_TEST_FILES_MG
+test_6
+)
+
 FOREACH(tfile ${HOMARD_TEST_FILES})
   SET(TEST_NAME HOMARD_${tfile})
   ADD_TEST(${TEST_NAME} python ${PYTHON_TEST_DRIVER} ${TIMEOUT} ${tfile}.py)
   SET_TESTS_PROPERTIES(${TEST_NAME} PROPERTIES LABELS "${COMPONENT_NAME}")
+ENDFOREACH()
+
+FOREACH(tfile ${HOMARD_TEST_FILES_MG})
+  SET(TEST_NAME HOMARD_${tfile})
+  ADD_TEST(${TEST_NAME} python ${PYTHON_TEST_DRIVER} ${TIMEOUT} ${tfile}.py)
+  SET_TESTS_PROPERTIES(${TEST_NAME} PROPERTIES LABELS "${COMPONENT_NAME};MG")
 ENDFOREACH()
