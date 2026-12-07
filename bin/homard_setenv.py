@@ -31,3 +31,7 @@ def set_env(args): # pragma pylint: disable=unused-argument
     if os.getenv('HOMARD_ROOT_DIR'):
         os.environ['HOMARD_REP_EXE'] = osp.join(os.getenv('HOMARD_ROOT_DIR'), 'bin', 'salome')
         os.environ['HOMARD_EXE'] = 'homard'
+        import sys
+        if sys.platform == 'darwin':
+            # bin/salome/homard is the HOMARD stubs package (case-insensitive file system)
+            os.environ['HOMARD_EXE'] = 'homard.exe'

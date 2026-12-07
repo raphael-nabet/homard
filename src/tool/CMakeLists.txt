@@ -99,4 +99,10 @@ IF (WIN32)
 ENDIF (WIN32)
 
 TARGET_LINK_LIBRARIES(homard ${_HT_libs} ${_link_LIBRARIES})
+IF(APPLE)
+  # macOS file systems are case-insensitive: bin/salome/homard is the HOMARD
+  # package of the IDL Python stubs (installed in bin/salome on APPLE), so the
+  # executable gets another name (see HOMARD_EXE in homard_setenv.py)
+  SET_TARGET_PROPERTIES(homard PROPERTIES OUTPUT_NAME "homard.exe")
+ENDIF()
 INSTALL(TARGETS homard EXPORT ${PROJECT_NAME}TargetGroup DESTINATION ${SALOME_INSTALL_BINS})

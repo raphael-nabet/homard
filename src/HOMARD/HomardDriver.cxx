@@ -52,6 +52,20 @@ HomardDriver::HomardDriver(const std::string siter, const std::string siterp1):
 // Memorisation du nom complet de l'executable HOMARD
 #ifndef _WIN32
   _HOMARD_Exec = dir + "/" + executable ;
+#if defined(__APPLE__)
+  // macOS: case-insensitive file system, <dir>/homard is the HOMARD package of
+  // the IDL Python stubs; the executable is installed as homard.exe. HOMARD_EXE
+  // may still say "homard" (environment written by sat)
+  {
+    struct stat aStat;
+    if ( stat( _HOMARD_Exec.c_str(), &aStat ) != 0 || S_ISDIR( aStat.st_mode ) )
+    {
+      std::string anExe = dir + "/homard.exe";
+      if ( stat( anExe.c_str(), &aStat ) == 0 && S_ISREG( aStat.st_mode ) )
+        _HOMARD_Exec = anExe;
+    }
+  }
+#endif
 #else
   _HOMARD_Exec = dir + "\\" + executable ;
 #endif

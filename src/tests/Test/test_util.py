@@ -368,6 +368,12 @@ Entrées :
       HOMARD_EXE  = os.environ["HOMARD_EXE"]
 #
     homard_exe = os.path.join(HOMARD_REP_EXE, HOMARD_EXE)
+    import sys
+    if sys.platform == "darwin" and not os.path.isfile(homard_exe) :
+      # macOS: <rep>/homard is the HOMARD stubs package (case-insensitive file
+      # system), the executable is installed as homard.exe
+      if os.path.isfile(os.path.join(HOMARD_REP_EXE, "homard.exe")) :
+        homard_exe = os.path.join(HOMARD_REP_EXE, "homard.exe")
     if verbose :
       ligne = "homard_exe = %s" % homard_exe
       print(ligne)
